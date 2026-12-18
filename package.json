@@ -92,7 +92,7 @@
     "dev-code-proxy-win32-x64": "4.2.0",
     "dev-code-proxy-win32-arm64": "4.2.0"
   },
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "engines": {
     "node": ">= 18.0"
   },
