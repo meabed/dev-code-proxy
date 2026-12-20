@@ -1,15 +1,22 @@
 # Releasing
 
-Releases are **tag-driven**. Pushing a `v*` tag runs
-[`.github/workflows/release.yml`](../.github/workflows/release.yml), which:
+Releases are **commit-driven**. Every push to `master` runs
+[`.github/workflows/release.yml`](../.github/workflows/release.yml): semantic-release reads the conventional
+commits since the last tag (`feat` → minor, `fix`/`perf`/`refactor`/`revert` → patch; `build`, `chore`, `ci`,
+`docs`, `style`, `test` release nothing) and, when a release is due, runs the steps in
+[`.releaserc.json`](../.releaserc.json):
 
-1. Runs [goreleaser](https://goreleaser.com) to cross-compile all six targets,
-   create the GitHub Release with archives + checksums, and update the Homebrew
-   cask in `meabed/homebrew-tap`.
-2. Generates the per-platform npm packages from the release archives
-   (`npm/build-platform-packages.mjs`) and publishes them.
-3. Publishes the npm launcher package (`dev-code-proxy`) with its
-   `optionalDependencies` pinned to the release version.
+1. **Prepare:** goreleaser cross-compiles all six targets into `dist/` archives;
+   `npm/build-platform-packages.mjs` turns them into the per-platform npm packages under `npm/dist/`;
+   `scripts/stamp-version.mjs` sets the launcher's `version` and pins one `optionalDependency` per platform
+   package to it.
+2. **Publish:** the platform packages (`scripts/publish-platform-packages.mjs`), the Homebrew cask in
+   `meabed/homebrew-tap`, the npm launcher package (`dev-code-proxy`), and the GitHub Release with the archives
+   and checksums.
+
+The committed `package.json` keeps `version` `0.0.0` and no `optionalDependencies`: the release writes both in
+the CI checkout only, so the repo never shows a stale pin (the release summary reads `0.0.0` as "nothing
+released").
 
 Distribution channels: **npx / npm** and **Homebrew** (both pull from the GitHub
 Release artifacts).
@@ -19,23 +26,21 @@ Release artifacts).
 | What | Where | Notes |
 | --- | --- | --- |
 | `NPM_TOKEN` | repo secret | npm **automation** token with publish rights |
-| `HOMEBREW_TAP_GITHUB_TOKEN` | repo secret | PAT with contents:write for the tap repo |
-| `meabed/homebrew-tap` | a repo | empty public repo; goreleaser writes `Casks/dcp.rb` |
+| `GH_PAT` | repo secret | PAT with contents:write for the tap repo (the workflow passes it as `HOMEBREW_TAP_GITHUB_TOKEN`) |
+| `meabed/homebrew-tap` | a repo | public repo; `scripts/publish-homebrew.mjs` pushes the cask goreleaser writes (`Casks/dcp.rb`) |
 
 `GITHUB_TOKEN` is provided automatically by Actions.
 
 ```bash
 gh secret set NPM_TOKEN --repo meabed/dev-code-proxy
-gh secret set HOMEBREW_TAP_GITHUB_TOKEN --repo meabed/dev-code-proxy
+gh secret set GH_PAT --repo meabed/dev-code-proxy
 gh repo create meabed/homebrew-tap --public --description "Homebrew tap"
 ```
 
 ## Cut a release
 
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
+Push a `feat:` or `fix:` commit to `master`. To see what would be released without publishing, run the `release`
+workflow by hand with `dry-run` checked (or `bun run release:dry` locally).
 
 Watch it:
 
@@ -47,7 +52,7 @@ npm view dev-code-proxy version
 
 ## Test the build locally first
 
-No tag, no publish — just prove the matrix compiles and archives:
+No publish — just prove the matrix compiles and archives:
 
 ```bash
 goreleaser release --snapshot --clean --skip=publish,announce
