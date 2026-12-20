@@ -6,6 +6,7 @@ import { AgentPrompt } from '@/components/agent-prompt';
 import { Callout } from '@/components/callout';
 import { CodeBlock } from '@/components/code-block';
 import { DocsPager } from '@/components/docs-pager';
+import { Mermaid } from '@/components/mermaid';
 import { PageToc } from '@/components/page-toc';
 import { RequestFlow } from '@/components/request-flow';
 import { SiteFooter } from '@/components/site-footer';
@@ -18,9 +19,8 @@ import { pageGroups, pages, siteName } from '@/lib/pages';
 import appCss from '../styles.css?url';
 
 // What the MDX pages render with: `<Callout>`, `<Tabs>`, `<Address>`, `<RequestFlow>` and `<AgentPrompt>` are used without
-// imports; `pre` adds the copy button.
-// `<Mermaid>` is imported by the remark plugin into each page that has a ```mermaid block.
-const mdxComponents = { Address, AgentPrompt, Callout, RequestFlow, Tabs, pre: CodeBlock };
+// imports; `pre` adds the copy button; `<Mermaid>` draws each ```mermaid block.
+const mdxComponents = { Address, AgentPrompt, Callout, Mermaid, RequestFlow, Tabs, pre: CodeBlock };
 
 export const Route = createRootRoute({
   head: () => ({

@@ -2,22 +2,34 @@ import mdx from '@mdx-js/rollup';
 import rehypeShiki from '@shikijs/rehype';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
-import { remarkMermaid } from '@theguild/remark-mermaid';
 import viteReact from '@vitejs/plugin-react';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
+import { visit } from 'unist-util-visit';
 import { defineConfig } from 'vite';
+
+import type { Root } from 'mdast';
+import type { MdxJsxFlowElement } from 'mdast-util-mdx-jsx';
+
+// ```mermaid blocks become `<Mermaid chart>`, the component the MDX provider supplies (`src/routes/__root.tsx`).
+function remarkMermaid() {
+  return (tree: Root) => {
+    visit(tree, 'code', (node, index, parent) => {
+      if (node.lang !== 'mermaid' || !parent || index === undefined) return;
+      parent.children[index] = {
+        type: 'mdxJsxFlowElement',
+        name: 'Mermaid',
+        attributes: [{ type: 'mdxJsxAttribute', name: 'chart', value: node.value }],
+        children: [],
+      } satisfies MdxJsxFlowElement;
+    });
+  };
+}
 
 export default defineConfig({
   build: {
     reportCompressedSize: false,
     target: 'es2022',
-  },
-
-  // Why: the remark plugin imports the Mermaid component into compiled MDX, which Vite's dependency scan never reads;
-  // found late, it is bundled with a second React copy and the first `vite dev` load fails.
-  optimizeDeps: {
-    include: ['@theguild/remark-mermaid/mermaid'],
   },
 
   resolve: {

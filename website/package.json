@@ -20,7 +20,7 @@
     "@mdx-js/react": "^3.1.1",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
-    "@theguild/remark-mermaid": "^0.3.0",
+    "mermaid": "^13.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -31,11 +31,13 @@
     "@resvg/resvg-js": "^2.6.2",
     "@shikijs/rehype": "^4.6.1",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "bun-types": "^1.5.0",
+    "mdast-util-mdx-jsx": "^3.2.2",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.1.2000",
     "pagefind": "^1.6.0",
@@ -46,10 +48,8 @@
     "satori": "^0.67.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
+    "unist-util-visit": "^5.2.0",
     "vite": "8.4.4"
-  },
-  "overrides": {
-    "mermaid": "^12.4.0"
   },
   "engines": {
     "bun": ">=1.5.0"
