@@ -196,7 +196,6 @@ See [docs/TESTING.md](docs/TESTING.md).
   SVG with CSS and SMIL (GitHub shows them as `<img>`), still under reduced motion. The site's own request figure
   (`website/src/components/request-flow.tsx`) draws the same flow: change both together.
 - **Branching:** work on `master` (the default branch). Pushes to `master`/`main`
-  trigger semantic-release. Branch first if asked to commit on the default branch;
-  push/commit only when the user asks.
+  trigger semantic-release. Commit and push when the gate passes.
 - **Conventional commits drive releases:** `feat:` → minor, `fix:` → patch,
   `docs:` / `chore:` / `test:` → no release. See [docs/RELEASING.md](docs/RELEASING.md).
