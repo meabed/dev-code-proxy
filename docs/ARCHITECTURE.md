@@ -77,8 +77,8 @@ tunnel and DNS; `dcp cloudflare off --purge` deletes them (`purgeCloudflare`).
 ```json
 {
   "pid": 5120,
-  "tailscale": { "mode": "funnel", "base": "https://bigfoot.tail1234.ts.net", "apps": [{ "slug": "web", "name": "web", "port": 5173, "url": "https://bigfoot.tail1234.ts.net/web/", "public": true }] },
-  "cloudflare": { "base": "https://*-bigfoot.example.com", "detail": "tunnel dcp-bigfoot: healthy, 4 connections", "apps": [{ "slug": "web-bigfoot", "name": "web", "port": 5173, "url": "https://web-bigfoot.example.com", "public": true }] }
+  "tailscale": { "mode": "funnel", "base": "https://macbook.tail1234.ts.net", "apps": [{ "slug": "web", "name": "web", "port": 5173, "url": "https://macbook.tail1234.ts.net/web/", "public": true }] },
+  "cloudflare": { "base": "https://*-macbook.example.com", "detail": "tunnel dcp-macbook: healthy, 4 connections", "apps": [{ "slug": "web-macbook", "name": "web", "port": 5173, "url": "https://web-macbook.example.com", "public": true }] }
 }
 ```
 

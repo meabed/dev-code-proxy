@@ -132,8 +132,8 @@ sequenceDiagram
 ```mermaid
 flowchart LR
     C["Caller<br/>internet"]
-    C -->|"https://web-bigfoot.example.com/foo"| CF["Cloudflare edge<br/>TLS · proxied CNAME"]
-    CF -->|"tunnel dcp-bigfoot"| CD
+    C -->|"https://web-macbook.example.com/foo"| CF["Cloudflare edge<br/>TLS · proxied CNAME"]
+    CF -->|"tunnel dcp-macbook"| CD
     subgraph machine["your machine"]
         direction TB
         CD["cloudflared<br/>connector"]

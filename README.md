@@ -12,8 +12,8 @@ teammates.
 
 ```
 https://api.acme.localhost                     → only this machine          found by itself, trusted certificate
-https://bigfoot.tail1234.ts.net/api/           → anyone with the link       Tailscale Funnel, on by default
-https://api-acme-bigfoot.example.com           → anyone with the link       Cloudflare Tunnel, your domain
+https://macbook.tail1234.ts.net/api/           → anyone with the link       Tailscale Funnel, on by default
+https://api-acme-macbook.example.com           → anyone with the link       Cloudflare Tunnel, your domain
 ```
 
 <picture>
@@ -83,10 +83,10 @@ flowchart LR
     app --> local["https://api.acme.localhost<br/>this machine only<br/><i>always on</i>"]
     app --> ts{"Tailscale<br/><i>on by default</i>"}
     app --> cf{"Cloudflare<br/><i>off until you set it up</i>"}
-    ts -->|"dcp tailscale on --public"| funnel["Funnel: anyone with the link<br/>bigfoot.tail1234.ts.net/api/"]
+    ts -->|"dcp tailscale on --public"| funnel["Funnel: anyone with the link<br/>macbook.tail1234.ts.net/api/"]
     ts -->|"dcp tailscale on --tailnet"| serve["Serve: your tailnet only"]
     ts -->|"dcp tailscale off"| tsoff["no Tailscale link"]
-    cf -->|"dcp cloudflare on --zone example.com"| tunnel["Tunnel: anyone with the link<br/>api-acme-bigfoot.example.com"]
+    cf -->|"dcp cloudflare on --zone example.com"| tunnel["Tunnel: anyone with the link<br/>api-acme-macbook.example.com"]
     cf -->|"dcp cloudflare off [--purge]"| cfoff["no Cloudflare link"]
 ```
 
@@ -128,11 +128,11 @@ sequenceDiagram
     D->>CF: verify the token, find the zone
     D->>D: save ~/.dcp/secrets.json (0600) and config.json
     D->>P: settings changed
-    P->>CF: tunnel dcp-bigfoot, one CNAME per app
+    P->>CF: tunnel dcp-macbook, one CNAME per app
     P->>C: start the connector with the tunnel's token
     C-->>P: heartbeat: ready, 4 connections
     D->>D: open each link from outside: DNS, certificate, HTTP status
-    D-->>You: ✓ https://api-acme-bigfoot.example.com 200
+    D-->>You: ✓ https://api-acme-macbook.example.com 200
 ```
 
 Both kinds of Cloudflare credentials work, and dcp says which one it uses:

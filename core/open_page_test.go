@@ -16,8 +16,8 @@ func TestOpenedURL_projectOpenPage(t *testing.T) {
 	}
 	for in, want := range map[string]string{
 		"https://elements.localhost":                "https://elements.localhost/dev/index.html",
-		"https://bigfoot.tail1234.ts.net/elements/": "https://bigfoot.tail1234.ts.net/elements/dev/index.html",
-		"https://elements-bigfoot.example.com":      "https://elements-bigfoot.example.com/dev/index.html",
+		"https://macbook.tail1234.ts.net/elements/": "https://macbook.tail1234.ts.net/elements/dev/index.html",
+		"https://elements-macbook.example.com":      "https://elements-macbook.example.com/dev/index.html",
 	} {
 		if got := openedURL(in, dir); got != want {
 			t.Errorf("openedURL(%q) = %q, want %q", in, got, want)

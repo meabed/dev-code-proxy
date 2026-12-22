@@ -56,12 +56,12 @@ func TestExposeStartAndReset(t *testing.T) {
 }
 
 func TestNodeDNSName(t *testing.T) {
-	r := &fakeRunner{stdout: `{"Self":{"DNSName":"bigfoot.quoll-adhara.ts.net."}}`}
+	r := &fakeRunner{stdout: `{"Self":{"DNSName":"macbook.tail1234.ts.net."}}`}
 	name, err := nodeDNSName(r)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if name != "bigfoot.quoll-adhara.ts.net" {
+	if name != "macbook.tail1234.ts.net" {
 		t.Fatalf("got %q", name)
 	}
 }

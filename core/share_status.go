@@ -16,7 +16,7 @@ type providerStatus struct {
 	On      bool   `json:"on"`               // the config turns it on
 	Online  bool   `json:"online"`           // its links work now
 	Access  string `json:"access,omitempty"` // public (anyone with a link) or tailnet
-	Base    string `json:"base,omitempty"`   // https://bigfoot.tail1234.ts.net, https://*-bigfoot.example.com
+	Base    string `json:"base,omitempty"`   // https://macbook.tail1234.ts.net, https://*-macbook.example.com
 	Detail  string `json:"detail,omitempty"`
 	Apps    int    `json:"apps"`
 	Problem string `json:"problem,omitempty"` // why it is not online

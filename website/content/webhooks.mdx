@@ -8,7 +8,7 @@ code. With dcp that URL points at your laptop, and it stays the same: register i
   reach="online"
   command="dcp"
   parts={[
-    { text: "https://bigfoot.tail1234.ts.net", note: "Your machine. Same name tomorrow, after a reboot, on another network." },
+    { text: "https://macbook.tail1234.ts.net", note: "Your machine. Same name tomorrow, after a reboot, on another network." },
     { text: "/api/", note: "The project folder of the dev server that should receive it." },
     { text: "webhooks/stripe", note: "Your app's own route, unchanged." },
   ]}
@@ -37,7 +37,7 @@ domain and with no path prefix, and works with any of these services: `dcp url a
     Dashboard: Developers, Webhooks, Add endpoint.
 
     ```
-    Endpoint URL   https://bigfoot.tail1234.ts.net/api/webhooks/stripe
+    Endpoint URL   https://macbook.tail1234.ts.net/api/webhooks/stripe
     ```
 
     Your handler verifies `Stripe-Signature` with the endpoint's signing secret, as in production. With the Stripe CLI
@@ -48,7 +48,7 @@ domain and with no path prefix, and works with any of these services: `dcp url a
     Repository or app settings, Webhooks.
 
     ```
-    Payload URL    https://bigfoot.tail1234.ts.net/api/webhooks/github
+    Payload URL    https://macbook.tail1234.ts.net/api/webhooks/github
     Content type   application/json
     ```
 
@@ -60,7 +60,7 @@ domain and with no path prefix, and works with any of these services: `dcp url a
     App settings: Event Subscriptions (Request URL) and Interactivity.
 
     ```
-    Request URL    https://bigfoot.tail1234.ts.net/api/slack/events
+    Request URL    https://macbook.tail1234.ts.net/api/slack/events
     ```
 
     Slack sends a challenge when you save the URL, so `dcp` and the app must be running at that moment.
@@ -70,8 +70,8 @@ domain and with no path prefix, and works with any of these services: `dcp url a
     Register the callback as an authorized redirect URI, next to production's.
 
     ```
-    Google   https://bigfoot.tail1234.ts.net/web/auth/callback/google
-    GitHub   https://bigfoot.tail1234.ts.net/web/auth/callback/github
+    Google   https://macbook.tail1234.ts.net/web/auth/callback/google
+    GitHub   https://macbook.tail1234.ts.net/web/auth/callback/github
     ```
 
     Run `dcp --forward-host` so the app sees the public host (`X-Forwarded-Host`, `X-Forwarded-Proto: https`) and builds

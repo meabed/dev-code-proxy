@@ -83,7 +83,7 @@ type Provider struct {
 	On      bool   // the config turns it on
 	Online  bool
 	Public  bool   // anyone with a link; false: the tailnet only
-	Base    string // https://bigfoot.tail1234.ts.net, https://*-bigfoot.example.com
+	Base    string // https://macbook.tail1234.ts.net, https://*-macbook.example.com
 	Detail  string
 	Problem string // why it is not online
 	Fix     string // the command to run, or the page (https://…) to open

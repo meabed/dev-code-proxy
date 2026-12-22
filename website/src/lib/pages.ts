@@ -13,7 +13,7 @@ export const pageGroups = [
         summary: 'What dcp does, the problems it solves, and a two-minute start.',
         headline: 'Real HTTPS addresses for your local dev servers',
         description: 'dcp gives each dev server a trusted https://app.localhost name and a stable link online through Tailscale or Cloudflare Tunnel: webhooks, OAuth, sharing.',
-        card: { kind: 'online', text: 'https://bigfoot.tail1234.ts.net/web/' },
+        card: { kind: 'online', text: 'https://macbook.tail1234.ts.net/web/' },
       },
       {
         path: '/installation',
@@ -42,7 +42,7 @@ export const pageGroups = [
         summary: 'dcp status: one stable URL per dev server through Tailscale (public Funnel or tailnet-only Serve) and Cloudflare (your own domain).',
         headline: 'Share a local dev server online with Tailscale or Cloudflare Tunnel',
         description: 'A stable link for each dev server: public or private through Tailscale Funnel and Serve, or on your own domain through Cloudflare Tunnel. Same URL every day.',
-        card: { kind: 'online', text: 'https://web-bigfoot.example.com' },
+        card: { kind: 'online', text: 'https://web-macbook.example.com' },
       },
       {
         path: '/webhooks',
@@ -50,7 +50,7 @@ export const pageGroups = [
         summary: 'Point Stripe, GitHub, Slack or an OAuth provider at your laptop once, at a URL that stays the same.',
         headline: 'Test webhooks and OAuth callbacks on localhost with a stable URL',
         description: 'Point Stripe, GitHub and Slack webhooks or a Google or GitHub OAuth callback at your laptop once, at a URL that stays the same across reboots and networks.',
-        card: { kind: 'online', text: 'https://bigfoot.tail1234.ts.net/api/webhooks/stripe' },
+        card: { kind: 'online', text: 'https://macbook.tail1234.ts.net/api/webhooks/stripe' },
       },
       {
         path: '/agents',

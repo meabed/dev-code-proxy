@@ -245,7 +245,7 @@ func TestHandler_forwardHostModes(t *testing.T) {
 	call := func(forwardHost bool) http.Header {
 		rec := httptest.NewRecorder()
 		req := httptest.NewRequest("GET", "/app/page", nil)
-		req.Host = "bigfoot.quoll-adhara.ts.net" // external funnel host
+		req.Host = "macbook.tail1234.ts.net" // external funnel host
 		newHandler(store, false, forwardHost, newProxyMetrics()).ServeHTTP(rec, req)
 		return rec.Result().Header
 	}
@@ -270,7 +270,7 @@ func TestHandler_forwardHostModes(t *testing.T) {
 	if h.Get("X-Echo-Host") != local {
 		t.Errorf("forward: backend Host = %q, want local %q", h.Get("X-Echo-Host"), local)
 	}
-	if h.Get("X-Echo-XFH") != "bigfoot.quoll-adhara.ts.net" {
+	if h.Get("X-Echo-XFH") != "macbook.tail1234.ts.net" {
 		t.Errorf("forward: X-Forwarded-Host = %q, want the public host", h.Get("X-Echo-XFH"))
 	}
 	if h.Get("X-Echo-XFP") != "https" {

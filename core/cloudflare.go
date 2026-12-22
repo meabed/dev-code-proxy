@@ -768,7 +768,7 @@ func (c *cloudflareShare) look(ctx context.Context, dir string, cfg Config, snap
 	return ps
 }
 
-// detail is the tunnel in one line: dcp-bigfoot: healthy, 4 connections (iad08, ewr02).
+// detail is the tunnel in one line: dcp-macbook: healthy, 4 connections (iad08, ewr02).
 func (c *cloudflareShare) detail() string {
 	d := fmt.Sprintf("tunnel %s: %s", c.tunnel.Name, cmpOr(c.tunnel.Status, "connecting"))
 	switch {

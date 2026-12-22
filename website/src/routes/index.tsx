@@ -19,7 +19,7 @@ const uses: { problem: string; detail: string; answer: string; reach: 'local' | 
   {
     problem: 'Stripe, GitHub or Slack has to call your laptop',
     detail: 'Register the endpoint once. It is the same URL tomorrow, after a reboot, on any network.',
-    answer: 'https://bigfoot.tail1234.ts.net/api/webhooks/stripe',
+    answer: 'https://macbook.tail1234.ts.net/api/webhooks/stripe',
     reach: 'online',
     to: '/webhooks',
     more: 'Webhooks',
@@ -27,7 +27,7 @@ const uses: { problem: string; detail: string; answer: string; reach: 'local' | 
   {
     problem: 'Your sign-in provider wants a fixed callback URL',
     detail: 'Google and GitHub accept it as a redirect URI, like a deployed site.',
-    answer: 'https://bigfoot.tail1234.ts.net/web/auth/callback',
+    answer: 'https://macbook.tail1234.ts.net/web/auth/callback',
     reach: 'online',
     to: '/webhooks',
     more: 'OAuth callbacks',
@@ -102,14 +102,14 @@ const terminal: { prompt?: string; command?: string; out?: string; tone?: 'local
   { out: '  VITE ready in 412 ms  ➜  Local: http://localhost:5173/', tone: 'muted' },
   {},
   { prompt: '~/acme', command: 'dcp status' },
-  { out: 'Tailscale    ✓ online · https://bigfoot.tail1234.ts.net · anyone with a link · 2 apps', tone: 'muted' },
+  { out: 'Tailscale    ✓ online · https://macbook.tail1234.ts.net · anyone with a link · 2 apps', tone: 'muted' },
   {},
   { prompt: '~/acme', command: 'dcp ls' },
   { out: 'NAME      PORT   PROVIDER    STATE        URL' },
   { out: 'web.acme  5173   local       up           https://web.acme.localhost', tone: 'local' },
-  { out: 'web.acme  5173   tailscale   online       https://bigfoot.tail1234.ts.net/web/', tone: 'online' },
+  { out: 'web.acme  5173   tailscale   online       https://macbook.tail1234.ts.net/web/', tone: 'online' },
   { out: 'api.acme  4100   local       up           https://api.acme.localhost', tone: 'local' },
-  { out: 'api.acme  4100   tailscale   online       https://bigfoot.tail1234.ts.net/api/', tone: 'online' },
+  { out: 'api.acme  4100   tailscale   online       https://macbook.tail1234.ts.net/api/', tone: 'online' },
 ];
 
 const lineTone = { local: 'text-local', online: 'text-accent', muted: 'text-muted' };
@@ -198,7 +198,7 @@ function Home() {
             command='dcp'
             parts={[
               { text: 'https://', note: "Tailscale's certificate, valid everywhere." },
-              { text: 'bigfoot.tail1234.ts.net', note: 'Your machine on your Tailscale network. It stays the same, so links you register keep working.' },
+              { text: 'macbook.tail1234.ts.net', note: 'Your machine on your Tailscale network. It stays the same, so links you register keep working.' },
               { text: '/api/', note: 'The project folder the dev server runs from, found by port.' },
               { text: 'webhooks/stripe', note: 'The rest of the path reaches your app as is.' },
             ]}
@@ -251,7 +251,7 @@ function Home() {
             <p>
               With Tailscale signed in (<code>dcp doctor</code> checks it), every running dev server is online by default, after reboots too. <code>dcp status</code> says what is online; Cloudflare adds links under your own domain.
             </p>
-            <Command>{'dcp url web        # https://bigfoot.tail1234.ts.net/web/'}</Command>
+            <Command>{'dcp url web        # https://macbook.tail1234.ts.net/web/'}</Command>
             <Command>{'dcp cloudflare on --zone example.com --env-file .env'}</Command>
           </Step>
         </ol>

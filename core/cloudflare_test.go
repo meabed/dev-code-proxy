@@ -141,11 +141,11 @@ func (f *fakeCloudflare) names() []string {
 
 func TestCloudflareHostname(t *testing.T) {
 	cfg := Config{CloudflareZone: "tag.ai", CloudflareHost: "{app}-{machine}"}
-	if h, err := cloudflareHostname(cfg, "api.any-xyz", "bigfoot"); err != nil || h != "api-any-xyz-bigfoot.tag.ai" {
+	if h, err := cloudflareHostname(cfg, "api.any-xyz", "macbook"); err != nil || h != "api-any-xyz-macbook.tag.ai" {
 		t.Errorf("got %q, %v", h, err)
 	}
 	cfg.CloudflareHost = "{app}.{machine}"
-	if h, _ := cloudflareHostname(cfg, "web", "bigfoot"); h != "web.bigfoot.tag.ai" {
+	if h, _ := cloudflareHostname(cfg, "web", "macbook"); h != "web.macbook.tag.ai" {
 		t.Errorf("two levels: %q", h)
 	}
 	cfg.CloudflareHost = "{app}_x"

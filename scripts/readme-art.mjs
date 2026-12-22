@@ -98,12 +98,12 @@ function flow(t) {
   const nodes = [
     { lane: "local", x: 600, y: 64, w: 210, h: 78, icon: "lock", title: "dcp proxy", lines: ["port 443, from boot", "a certificate per name"] },
     { lane: "online", x: 600, y: 221, w: 210, h: 78, icon: "globe", title: "tailscaled", lines: ["Funnel on port 443", "TLS ends on your Mac"] },
-    { lane: "online", x: 600, y: 404, w: 210, h: 78, icon: "tunnel", title: "cloudflared", lines: ["tunnel dcp-bigfoot", "outbound only, no open port"], monoLine: 0 },
+    { lane: "online", x: 600, y: 404, w: 210, h: 78, icon: "tunnel", title: "cloudflared", lines: ["tunnel dcp-macbook", "outbound only, no open port"], monoLine: 0 },
     { lane: "online", x: 846, y: 306, w: 172, h: 98, icon: "route", title: "dcp", lines: ["/api/ → by path", "api-acme-… → by host", "to the app's port"] },
     { lane: "app", x: 1046, y: 176, w: 160, h: 104, icon: "server", title: "api", lines: ["bun dev", "127.0.0.1:4100"], monoLine: 1 },
     // Outside the Mac: where each link meets the internet.
-    { lane: "online", x: 368, y: 216, w: 190, h: 88, icon: "globe", title: "Tailscale Funnel", lines: ["bigfoot.tail1234.ts.net", "relays it, still encrypted"], monoLine: 0 },
-    { lane: "online", x: 368, y: 399, w: 190, h: 88, icon: "cloud", title: "Cloudflare", lines: ["*-bigfoot.example.com", "TLS ends at the edge"], monoLine: 0 },
+    { lane: "online", x: 368, y: 216, w: 190, h: 88, icon: "globe", title: "Tailscale Funnel", lines: ["macbook.tail1234.ts.net", "relays it, still encrypted"], monoLine: 0 },
+    { lane: "online", x: 368, y: 399, w: 190, h: 88, icon: "cloud", title: "Cloudflare", lines: ["*-macbook.example.com", "TLS ends at the edge"], monoLine: 0 },
   ];
   const callers = [
     { y: 236, icon: "phone", title: "Your phone", detail: "on mobile data" },
@@ -213,18 +213,18 @@ function terminal(t) {
       until: 8.2,
       cmd: "dcp status",
       out: [
-        [["m", "dcp 4.6.0 on bigfoot"]],
+        [["m", "dcp 4.6.0 on macbook"]],
         [],
         [["o", "  Local HTTPS   "], ["g", "✓ running"], ["o", "   up 2h · "], ["g", "https://dcp.localhost"]],
-        [["o", "  Tailscale     "], ["g", "✓ online"], ["o", "    anyone with a link · 2 apps · "], ["b", "https://bigfoot.tail1234.ts.net"]],
+        [["o", "  Tailscale     "], ["g", "✓ online"], ["o", "    anyone with a link · 2 apps · "], ["b", "https://macbook.tail1234.ts.net"]],
         [["o", "  Cloudflare    "], ["m", "off"], ["m", "         turn it on: "], ["c", "dcp cloudflare on --zone example.com"]],
         [],
         [["m", "  APPS (2)   PORT   LINK        URL"]],
         [["o", "  api.acme   4100   "], ["m", "local       "], ["g", "https://api.acme.localhost"]],
-        [["o", "                    "], ["m", "tailscale   "], ["b", "https://bigfoot.tail1234.ts.net/api/"]],
+        [["o", "                    "], ["m", "tailscale   "], ["b", "https://macbook.tail1234.ts.net/api/"]],
         [],
         [["o", "  web.acme   5173   "], ["m", "local       "], ["g", "https://web.acme.localhost"]],
-        [["o", "                    "], ["m", "tailscale   "], ["b", "https://bigfoot.tail1234.ts.net/web/"]],
+        [["o", "                    "], ["m", "tailscale   "], ["b", "https://macbook.tail1234.ts.net/web/"]],
       ],
     },
     {
@@ -235,12 +235,12 @@ function terminal(t) {
         [["m", "→ checking the account API token from .env: zone example.com, its tunnels and DNS…"]],
         [["g", "✓"], ["o", " account API token works: zone example.com (active) in the account Acme"]],
         [["g", "✓"], ["o", " saved them to ~/.dcp/secrets.json (only you can read it)"]],
-        [["g", "✓"], ["o", " cloudflare on: every app at <app>-bigfoot.example.com"]],
-        [["m", "→ the local HTTPS proxy sets up the tunnel dcp-bigfoot, a DNS record per app and the connector…"]],
-        [["o", "  "], ["g", "✓"], ["o", " tunnel dcp-bigfoot: healthy, 4 connections (fra06, ams01), 2 apps"]],
+        [["g", "✓"], ["o", " cloudflare on: every app at <app>-macbook.example.com"]],
+        [["m", "→ the local HTTPS proxy sets up the tunnel dcp-macbook, a DNS record per app and the connector…"]],
+        [["o", "  "], ["g", "✓"], ["o", " tunnel dcp-macbook: healthy, 4 connections (fra06, ams01), 2 apps"]],
         [["m", "→ checking each link from the outside (DNS via 1.1.1.1, the certificate, the answer)…"]],
-        [["o", "  "], ["g", "✓"], ["o", " "], ["b", "https://api-acme-bigfoot.example.com"], ["o", "  200 · certificate valid until 2027-02-26"]],
-        [["o", "  "], ["g", "✓"], ["o", " "], ["b", "https://web-acme-bigfoot.example.com"], ["o", "  200 · certificate valid until 2027-02-26"]],
+        [["o", "  "], ["g", "✓"], ["o", " "], ["b", "https://api-acme-macbook.example.com"], ["o", "  200 · certificate valid until 2027-02-26"]],
+        [["o", "  "], ["g", "✓"], ["o", " "], ["b", "https://web-acme-macbook.example.com"], ["o", "  200 · certificate valid until 2027-02-26"]],
       ],
     },
     {
@@ -250,8 +250,8 @@ function terminal(t) {
       out: [
         [["h", "NAME      PORT  PROVIDER    STATE   URL"]],
         [["o", "api.acme  4100  "], ["g", "local       up      https://api.acme.localhost"]],
-        [["o", "api.acme  4100  "], ["b", "tailscale   online  https://bigfoot.tail1234.ts.net/api/"]],
-        [["o", "api.acme  4100  "], ["b", "cloudflare  online  https://api-acme-bigfoot.example.com"]],
+        [["o", "api.acme  4100  "], ["b", "tailscale   online  https://macbook.tail1234.ts.net/api/"]],
+        [["o", "api.acme  4100  "], ["b", "cloudflare  online  https://api-acme-macbook.example.com"]],
       ],
       then: {
         cmd: "curl $(dcp url api --cloudflare)/health",

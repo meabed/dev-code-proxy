@@ -48,10 +48,10 @@ const wide: Layout = {
   ],
   nodes: [
     { lane: 'local', x: 600, y: 64, w: 210, h: 78, title: 'dcp proxy', lines: ['port 443, from boot', 'a certificate per name'], icon: 'lock' },
-    { lane: 'online', x: 368, y: 216, w: 190, h: 88, title: 'Tailscale Funnel', lines: ['bigfoot.tail1234.ts.net', 'relays it, still encrypted'], icon: 'globe', mono: 0 },
-    { lane: 'online', x: 368, y: 399, w: 190, h: 88, title: 'Cloudflare', lines: ['*-bigfoot.example.com', 'TLS ends at the edge'], icon: 'cloud', mono: 0 },
+    { lane: 'online', x: 368, y: 216, w: 190, h: 88, title: 'Tailscale Funnel', lines: ['macbook.tail1234.ts.net', 'relays it, still encrypted'], icon: 'globe', mono: 0 },
+    { lane: 'online', x: 368, y: 399, w: 190, h: 88, title: 'Cloudflare', lines: ['*-macbook.example.com', 'TLS ends at the edge'], icon: 'cloud', mono: 0 },
     { lane: 'online', x: 600, y: 221, w: 210, h: 78, title: 'tailscaled', lines: ['Funnel on port 443', 'TLS ends on your Mac'], icon: 'globe' },
-    { lane: 'online', x: 600, y: 404, w: 210, h: 78, title: 'cloudflared', lines: ['tunnel dcp-bigfoot', 'outbound only, no open port'], icon: 'tunnel', mono: 0 },
+    { lane: 'online', x: 600, y: 404, w: 210, h: 78, title: 'cloudflared', lines: ['tunnel dcp-macbook', 'outbound only, no open port'], icon: 'tunnel', mono: 0 },
     { lane: 'online', x: 846, y: 306, w: 172, h: 98, title: 'dcp', lines: ['/api/ → by path', 'api-acme-… → by host', "to the app's port"], icon: 'route' },
     { lane: 'app', x: 1046, y: 176, w: 160, h: 104, title: 'api', lines: ['bun dev', '127.0.0.1:4100'], icon: 'server', mono: 1 },
   ],
@@ -244,7 +244,7 @@ export function RequestFlow() {
       </figcaption>
       <p className='sr-only'>
         A browser on your Mac opens https://api.acme.localhost; the dcp proxy on port 443 passes the request to the app on 127.0.0.1:4100. Anyone online, a phone, a teammate or a Stripe webhook, can open either link. The Tailscale link,
-        https://bigfoot.tail1234.ts.net/api/, passes Funnel's relays still encrypted, TLS ends at tailscaled on your Mac, and dcp sends /api/ to the app. The Cloudflare link, https://api-acme-bigfoot.example.com, ends TLS at Cloudflare's
+        https://macbook.tail1234.ts.net/api/, passes Funnel's relays still encrypted, TLS ends at tailscaled on your Mac, and dcp sends /api/ to the app. The Cloudflare link, https://api-acme-macbook.example.com, ends TLS at Cloudflare's
         edge, the cloudflared tunnel brings the request to your Mac, and dcp picks the app by its hostname.
       </p>
     </figure>
