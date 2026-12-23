@@ -18,8 +18,8 @@
   "dependencies": {
     "@fontsource-variable/martian-mono": "^5.3.1",
     "@mdx-js/react": "^3.1.1",
-    "@tanstack/react-router": "1.171.0",
-    "@tanstack/react-start": "1.170.1",
+    "@tanstack/react-router": "1.172.1",
+    "@tanstack/react-start": "1.170.3",
     "mermaid": "^13.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
