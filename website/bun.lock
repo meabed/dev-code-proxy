@@ -5,7 +5,7 @@
     "": {
       "name": "dev-code-proxy-website",
       "dependencies": {
-        "@fontsource-variable/martian-mono": "^5.3.1",
+        "@fontsource-variable/martian-mono": "^6.0.0",
         "@mdx-js/react": "^3.1.1",
         "@tanstack/react-router": "1.171.0",
         "@tanstack/react-start": "1.170.1",
@@ -14,8 +14,8 @@
         "react-dom": "^19.3.1",
       },
       "devDependencies": {
-        "@fontsource/inter": "^5.3.2",
-        "@fontsource/martian-mono": "^5.3.1",
+        "@fontsource/inter": "^6.0.0",
+        "@fontsource/martian-mono": "^6.0.0",
         "@mdx-js/rollup": "^3.1.1",
         "@resvg/resvg-js": "^2.6.2",
         "@shikijs/rehype": "^4.6.1",
@@ -75,11 +75,11 @@
 
     "@babel/types": ["@babel/types@7.29.20", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.20", "@babel/helper-validator-identifier": "^7.29.20" } }, "sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg=="],
 
-    "@fontsource-variable/martian-mono": ["@fontsource-variable/martian-mono@5.3.1", "", {}, "sha512-9SNMM0/LeboU5IAey0nbKeiM6jkdEsC3vFb9SURbWggcotSB26lvtLIPDKS8V5a43epWabJZalZCUVhjvYsaqA=="],
+    "@fontsource-variable/martian-mono": ["@fontsource-variable/martian-mono@6.0.0", "", {}, "sha512-7ceLF9LUp3h1gBft7Ic2mD59zzB/k6sDSg/5+0yY8Z0oZdAisJeZAqGcdOdfwK3sLw8YAFHgoFyNPROQMR54fA=="],
 
-    "@fontsource/inter": ["@fontsource/inter@5.3.2", "", {}, "sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w=="],
+    "@fontsource/inter": ["@fontsource/inter@6.0.0", "", {}, "sha512-Czbu4oqh7nsu/uczFIfuTZue8ErqDNBOeIAb88RxiXkmVIEI2SHxWH/aIMO0XXqKx8FNDvLBAoA6pEgJjMILDw=="],
 
-    "@fontsource/martian-mono": ["@fontsource/martian-mono@5.3.1", "", {}, "sha512-Ang8SfA2tg4BV4McDkanrCwCWVSuL1Grl02Vhbn8SleKeVdvmn3WE9+PemfUPWGM3jhqk0YldNUFpsaits8WgQ=="],
+    "@fontsource/martian-mono": ["@fontsource/martian-mono@6.0.0", "", {}, "sha512-dHa2bDAaQNzdgdKdFSnXjjfPiy6FR714Nvkx2zpdGTlPpSVwnSi3mQyJpJifDZmhv7Sn+IXXYZ9ACYkQ6Np34Q=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
