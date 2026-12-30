@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/meabed/dev-code-proxy v1.22.2
-	github.com/wailsapp/wails/v3 v3.1.0
+	github.com/wailsapp/wails/v3 v3.2.0
 )
 
 require (

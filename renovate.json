@@ -11,6 +11,14 @@
         "dev-code-proxy-**"
       ],
       "enabled": false
+    },
+    {
+      "description": "Version 6 has only woff2 files, and satori (website/scripts/gen-seo.tsx) reads only ttf, otf and woff.",
+      "matchPackageNames": [
+        "@fontsource/inter",
+        "@fontsource/martian-mono"
+      ],
+      "allowedVersions": "<6"
     }
   ]
 }
