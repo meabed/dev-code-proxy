@@ -25,14 +25,13 @@ Release artifacts).
 
 | What | Where | Notes |
 | --- | --- | --- |
-| `NPM_TOKEN` | repo secret | npm **automation** token with publish rights |
+| [Trusted publisher](https://docs.npmjs.com/trusted-publishers) | npm settings of `dev-code-proxy` and each `dev-code-proxy-<os>-<arch>` | GitHub Actions, `meabed/dev-code-proxy`, `release.yml`, npm publish allowed; no npm token is stored. `dev-code-proxy-win32-x64` has no entry: npm's spam filter refuses the name (support can lift it), so Windows x64 downloads the binary from the GitHub release |
 | `GH_PAT` | repo secret | PAT with contents:write for the tap repo (the workflow passes it as `HOMEBREW_TAP_GITHUB_TOKEN`) |
 | `meabed/homebrew-tap` | a repo | public repo; `scripts/publish-homebrew.mjs` pushes the cask goreleaser writes (`Casks/dcp.rb`) |
 
 `GITHUB_TOKEN` is provided automatically by Actions.
 
 ```bash
-gh secret set NPM_TOKEN --repo meabed/dev-code-proxy
 gh secret set GH_PAT --repo meabed/dev-code-proxy
 gh repo create meabed/homebrew-tap --public --description "Homebrew tap"
 ```

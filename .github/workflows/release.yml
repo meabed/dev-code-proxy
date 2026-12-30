@@ -45,60 +45,40 @@ jobs:
       pull-requests: write # release comments on released PRs
       id-token: write # npm trusted publishing (OIDC) and provenance
     steps:
-      - name: Check release secrets
-        id: gate
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "$NPM_TOKEN" ]; then
-            echo "NPM_TOKEN is not set — skipping release. Add the secret to enable publishing."
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/checkout@v7
-        if: steps.gate.outputs.enabled == 'true'
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - uses: actions/setup-go@v7
-        if: steps.gate.outputs.enabled == 'true'
         with:
           go-version: "stable"
 
       - uses: actions/setup-node@v7
-        if: steps.gate.outputs.enabled == 'true'
         with:
           node-version: "26"
           registry-url: "https://registry.npmjs.org"
 
       - uses: oven-sh/setup-bun@v2
-        if: steps.gate.outputs.enabled == 'true'
         with:
           bun-version: "1.5.0"
 
       - name: Install goreleaser
-        if: steps.gate.outputs.enabled == 'true'
         uses: goreleaser/goreleaser-action@v7
         with:
           version: "~> v2"
           install-only: true
 
       - name: Install dependencies
-        if: steps.gate.outputs.enabled == 'true'
         run: bun install
 
       - name: Verify
-        if: steps.gate.outputs.enabled == 'true'
         run: |
           test -z "$(gofmt -l .)" || { echo "gofmt needed:"; gofmt -l .; exit 1; }
           go vet ./...
           go test -race -count=1 ./...
 
       - name: Semantic release
-        if: steps.gate.outputs.enabled == 'true'
         run: |
           if [ "${{ inputs.dry-run }}" = "true" ]; then
             bunx semantic-release --dry-run
@@ -107,12 +87,11 @@ jobs:
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # No NPM_TOKEN: npm trusted publishing (OIDC via id-token: write) authenticates the publish.
           HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.GH_PAT }}
 
       - name: Release summary
-        if: always() && steps.gate.outputs.enabled == 'true'
+        if: always()
         env:
           REPO: ${{ github.repository }}
           DRY: ${{ inputs.dry-run }}
@@ -141,10 +120,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Notify Slack
-        # !cancelled() → notify on success and failure, skip superseded builds; only
-        # when a real release attempt ran (gate enabled). Each step self-skips
-        # without its webhook secret.
-        if: ${{ !cancelled() && steps.gate.outputs.enabled == 'true' && env.HAS_SLACK_WEBHOOK_URL == 'true' }}
+        # !cancelled() → notify on success and failure, skip superseded builds;
+        # each step self-skips without its webhook secret.
+        if: ${{ !cancelled() && env.HAS_SLACK_WEBHOOK_URL == 'true' }}
         uses: slackapi/slack-github-action@v4.1.0
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
@@ -166,7 +144,7 @@ jobs:
                     url: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Notify Discord
-        if: ${{ !cancelled() && steps.gate.outputs.enabled == 'true' && env.HAS_DISCORD_WEBHOOK_URL == 'true' }}
+        if: ${{ !cancelled() && env.HAS_DISCORD_WEBHOOK_URL == 'true' }}
         uses: sarisia/actions-status-discord@v1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}

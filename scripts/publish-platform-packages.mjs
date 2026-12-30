@@ -13,10 +13,6 @@ if (!existsSync(distRoot)) {
   process.exit(1);
 }
 
-// Provenance requires npm trusted-publishing setup; opt in explicitly once the
-// package + trusted publisher exist (DCP_PROVENANCE=1), off by default.
-const provenance = process.env.DCP_PROVENANCE === "1";
-
 const pkgs = readdirSync(distRoot, { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => d.name);
@@ -29,11 +25,12 @@ if (pkgs.length === 0) {
 for (const name of pkgs) {
   const dir = join(distRoot, name);
   const args = ["publish", "--access", "public"];
-  if (provenance) args.push("--provenance");
   console.log(`\n→ (${name}) npm ${args.join(" ")}  ${version}`);
   const res = spawnSync("npm", args, { stdio: "inherit", cwd: dir });
   if (res.status !== 0) {
-    // Treat "already published" as non-fatal so re-runs are idempotent.
+    // Not fatal: a re-run finds versions already published, and npm's spam filter refuses the name
+    // dev-code-proxy-win32-x64. Without a platform package the launcher downloads the binary from the
+    // GitHub release.
     console.warn(`! npm publish for ${name} exited ${res.status} (continuing)`);
   }
 }
